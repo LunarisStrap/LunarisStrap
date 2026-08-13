@@ -16,7 +16,7 @@ namespace Bloxstrap
 #if QA_BUILD
         public const string ProjectName = "Fishstrap-QA";
 #else
-        public const string ProjectName = "Fishstrap";
+        public const string ProjectName = "EstraStrap";
 #endif
         public const string ProjectOwner = "returnrqt";
         public const string ProjectRepository = "returnrqt/fishstrap";
