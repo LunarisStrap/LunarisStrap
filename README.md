@@ -33,6 +33,11 @@ I found a bug — where do I report it? Open an issue with a short description o
 
 Can I contribute? Yes — LunarisStrap is open source under the MIT license. Pull requests, theme submissions, and translations are all welcome.
 
+## Credits
+
+LunarisStrap is a fork of [Fishstrap](https://github.com/imide/fishstrap) by returnrqt,
+which is itself based on [Bloxstrap](https://github.com/bloxstraplabs/bloxstrap).
+
 Requirements
 Windows 10 or 11, x64
 License
