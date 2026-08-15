@@ -16,7 +16,7 @@ namespace Bloxstrap
 #if QA_BUILD
         public const string ProjectName = "Fishstrap-QA";
 #else
-        public const string ProjectName = "EstraStrap";
+        public const string ProjectName = "LunarisStrap";
 #endif
         public const string ProjectOwner = "returnrqt";
         public const string ProjectRepository = "returnrqt/fishstrap";
@@ -63,13 +63,15 @@ namespace Bloxstrap
 
         public static readonly FastFlagManager FastFlags = new();
 
+        public static readonly ProfileManager Profiles = new();
+
         public static readonly GlobalSettingsManager GlobalSettings = new();
 
         public static readonly CookiesManager Cookies = new();
 
         public static readonly HttpClient HttpClient = new(
             new HttpClientLoggingHandler(
-                new HttpClientHandler { AutomaticDecompression = DecompressionMethods.All }
+                new HttpClientHandler { AutomaticDecompression = DecompressionMethods.All, UseCookies = false }
             )
         );
 
@@ -317,7 +319,9 @@ namespace Bloxstrap
                 State.Load();
                 RobloxState.Load();
                 FastFlags.Load();
+                Profiles.Load();
                 GlobalSettings.Load();
+                AccountsManager.Load();
 
                 if (Settings.Prop.AllowCookieAccess)
                     Task.Run(Cookies.LoadCookies);

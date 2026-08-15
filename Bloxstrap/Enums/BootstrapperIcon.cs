@@ -2,9 +2,9 @@ namespace Bloxstrap.Enums
 {
     public enum BootstrapperIcon
     {
-        [EnumName(StaticName = "EstraStrap")] //ermmmm it goes unused as of rn
+        [EnumName(StaticName = "LunarisStrap")] //ermmmm it goes unused as of rn
         IconFishstrap,
-        [EnumName(StaticName = "EstraStrap")]
+        [EnumName(StaticName = "LunarisStrap")]
         IconBloxstrap,
         [EnumName(StaticName = "2008")]
         Icon2008,

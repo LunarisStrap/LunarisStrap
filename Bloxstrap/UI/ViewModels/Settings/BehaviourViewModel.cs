@@ -1,4 +1,8 @@
-﻿namespace Bloxstrap.UI.ViewModels.Settings
+using System.IO;
+using System.Linq;
+using System.Collections.Generic;
+
+namespace Bloxstrap.UI.ViewModels.Settings
 {
     public class BehaviourViewModel : NotifyPropertyChangedViewModel
     {
@@ -6,6 +10,45 @@
         public BehaviourViewModel()
         {
             App.Cookies.StateChanged += (object? _, CookieState state) => CookieLoadingFailed = state != CookieState.Success && state != CookieState.Unknown;
+        }
+
+        public IEnumerable<string> AvailableVersions
+        {
+            get
+            {
+                if (Directory.Exists(Paths.Versions))
+                {
+                    var dirs = Directory.GetDirectories(Paths.Versions);
+                    var versions = new List<string>();
+                    foreach (var dir in dirs)
+                    {
+                        var name = Path.GetFileName(dir);
+                        if (name.StartsWith("version-"))
+                        {
+                            versions.Add(name);
+                        }
+                    }
+                    var list = versions.OrderByDescending(v => v).ToList();
+                    list.Insert(0, ""); // empty option to clear rollback
+                    return list;
+                }
+                return new List<string> { "" };
+            }
+        }
+
+        public string? SelectedRollbackVersion
+        {
+            get => App.State.Prop.ForceVersionGuid;
+            set
+            {
+                if (string.IsNullOrEmpty(value))
+                    App.State.Prop.ForceVersionGuid = null;
+                else
+                    App.State.Prop.ForceVersionGuid = value;
+                
+                App.State.Save();
+                OnPropertyChanged(nameof(SelectedRollbackVersion));
+            }
         }
 
         public bool IsRobloxInstallationMissing => String.IsNullOrEmpty(App.RobloxState.Prop.Player.VersionGuid) && String.IsNullOrEmpty(App.RobloxState.Prop.Studio.VersionGuid);

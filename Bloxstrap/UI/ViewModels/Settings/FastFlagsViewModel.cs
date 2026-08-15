@@ -1,4 +1,4 @@
-﻿using System.Windows.Input;
+using System.Windows.Input;
 
 using CommunityToolkit.Mvvm.Input;
 
@@ -9,6 +9,10 @@ using Wpf.Ui.Mvvm.Contracts;
 using System.Windows.Documents;
 using System.Windows.Controls;
 using System.Windows.Navigation;
+
+using Bloxstrap.Models.Persistable;
+using System.Collections.ObjectModel;
+using System.Linq;
 
 namespace Bloxstrap.UI.ViewModels.Settings
 {
@@ -23,6 +27,77 @@ namespace Bloxstrap.UI.ViewModels.Settings
         private void OpenFastFlagEditor() => OpenFlagEditorEvent?.Invoke(this, EventArgs.Empty);
 
         public ICommand OpenFastFlagEditorCommand => new RelayCommand(OpenFastFlagEditor);
+
+        public ObservableCollection<ConfigProfile> Profiles => new(App.Profiles.Prop);
+
+        private ConfigProfile? _selectedProfile;
+        public ConfigProfile? SelectedProfile
+        {
+            get => _selectedProfile;
+            set
+            {
+                _selectedProfile = value;
+                OnPropertyChanged(nameof(SelectedProfile));
+                OnPropertyChanged(nameof(CanApplyProfile));
+            }
+        }
+
+        public bool CanApplyProfile => SelectedProfile != null;
+
+        public ICommand ApplyProfileCommand => new RelayCommand(() =>
+        {
+            if (SelectedProfile == null) return;
+            App.FastFlags.Prop.Clear();
+            foreach (var kvp in SelectedProfile.FastFlags)
+            {
+                App.FastFlags.Prop[kvp.Key] = kvp.Value;
+            }
+            App.Settings.Prop.Theme = SelectedProfile.Theme;
+            App.Settings.Prop.SelectedCustomTheme = SelectedProfile.SelectedCustomTheme;
+            App.FastFlags.Save();
+            App.Settings.Save();
+            
+            if (Application.Current.MainWindow is Bloxstrap.UI.Elements.Settings.MainWindow mainWindow)
+            {
+                mainWindow.ProfileAppliedSnackbar.Message = $"Профиль '{SelectedProfile.Name}' успешно применен!";
+                mainWindow.ProfileAppliedSnackbar.Show();
+            }
+
+            RequestPageReloadEvent?.Invoke(this, EventArgs.Empty);
+        });
+
+        public ICommand SaveProfileCommand => new RelayCommand<string>((profileName) =>
+        {
+            if (string.IsNullOrWhiteSpace(profileName)) return;
+            var existing = App.Profiles.Prop.FirstOrDefault(p => p.Name == profileName);
+            if (existing != null)
+            {
+                existing.FastFlags = new(App.FastFlags.Prop);
+                existing.Theme = App.Settings.Prop.Theme;
+                existing.SelectedCustomTheme = App.Settings.Prop.SelectedCustomTheme;
+            }
+            else
+            {
+                App.Profiles.Prop.Add(new ConfigProfile
+                {
+                    Name = profileName,
+                    FastFlags = new(App.FastFlags.Prop),
+                    Theme = App.Settings.Prop.Theme,
+                    SelectedCustomTheme = App.Settings.Prop.SelectedCustomTheme
+                });
+            }
+            App.Profiles.Save();
+            OnPropertyChanged(nameof(Profiles));
+        });
+
+        public ICommand DeleteProfileCommand => new RelayCommand(() =>
+        {
+            if (SelectedProfile == null) return;
+            App.Profiles.Prop.Remove(SelectedProfile);
+            App.Profiles.Save();
+            SelectedProfile = null;
+            OnPropertyChanged(nameof(Profiles));
+        });
 
         public bool UseFastFlagManager
         {

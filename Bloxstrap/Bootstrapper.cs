@@ -519,6 +519,19 @@ namespace Bloxstrap
                 // we can't determine the version
             }
 
+            if (!string.IsNullOrEmpty(App.State.Prop.ForceVersionGuid))
+            {
+                App.Logger.WriteLine(LOG_IDENT, $"Forcing version {_latestVersionGuid} to {App.State.Prop.ForceVersionGuid} from state");
+                _latestVersionGuid = App.State.Prop.ForceVersionGuid;
+                // Clear the force flag so it only applies for one launch/rollback, or keep it?
+                // Rollback should probably keep it until the next user action or if they turn it off. 
+                // Let's keep it until they change it or it updates? Wait, if we keep it, it will never update.
+                // We should clear it after using it once, so that the old version is just "installed" and next time it might update.
+                // Or maybe we don't clear it. I'll clear it so it acts as a "one-time rollback", and then the version is locally installed. If auto-update triggers, it will update. To avoid auto-update, maybe we shouldn't clear it.
+                // The requirements say "Fast Rollback - Revert to previous Roblox version if update breaks". If we just clear it, the next launch will auto-update again. 
+                // Let's NOT clear it here. We'll clear it from UI when they want to "Update".
+            }
+
             if (_staticDirectory)
                 _latestVersionDirectory = AppData.StaticDirectory;
             else
@@ -765,6 +778,17 @@ namespace Bloxstrap
 
                 if (!Deployment.IsDefaultRobloxDomain && string.IsNullOrEmpty(_launchCommandLine))
                     _launchCommandLine = "roblox://navigation/home"; // fixes a bug on rblx.org where its stuck on the login screen, doesnt affect anything else
+
+                var activeAccount = AccountsManager.GetActiveAccount();
+                if (activeAccount != null && _launchCommandLine.Contains("+gameinfo:"))
+                {
+                    App.Logger.WriteLine(LOG_IDENT, $"Swapping account to {activeAccount.Name}...");
+                    string? newTicket = await AccountsManager.GetAuthTicket(activeAccount.Cookie);
+                    if (!string.IsNullOrEmpty(newTicket))
+                    {
+                        _launchCommandLine = System.Text.RegularExpressions.Regex.Replace(_launchCommandLine, @"\+gameinfo:[^\+]+", $"+gameinfo:{newTicket}");
+                    }
+                }
             }
 
             var startInfo = new ProcessStartInfo()

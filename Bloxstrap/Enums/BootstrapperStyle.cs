@@ -10,7 +10,7 @@ namespace Bloxstrap.Enums
         TwentyFiveDialog,
         TerminalDialog,
         ByfronDialog,
-        [EnumName(StaticName = "EstraStrap")]
+        [EnumName(StaticName = "LunarisStrap")]
         FluentDialog,
         FluentAeroDialog,
         CustomDialog

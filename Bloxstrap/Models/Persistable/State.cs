@@ -1,4 +1,4 @@
-﻿using System.Windows.Forms;
+using System.Windows.Forms;
 
 namespace Bloxstrap.Models.Persistable
 {
@@ -16,7 +16,13 @@ namespace Bloxstrap.Models.Persistable
 
         public bool ForceReinstall { get; set; } = false;
 
+        public string? ForceVersionGuid { get; set; } = null;
+
         public WindowState SettingsWindow { get; set; } = new();
+
+        public double TotalPlaytime { get; set; } = 0;
+
+        public Dictionary<string, double> PlaytimeHistory { get; set; } = new();
 
         #region Deprecated properties
         /// <summary>

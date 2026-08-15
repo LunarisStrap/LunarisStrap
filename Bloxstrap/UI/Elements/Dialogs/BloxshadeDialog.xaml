@@ -9,7 +9,7 @@
         xmlns:models="clr-namespace:Bloxstrap.UI.ViewModels"
         xmlns:resources="clr-namespace:Bloxstrap.Resources"
         mc:Ignorable="d"
-        Title="EstraStrap"
+        Title="LunarisStrap"
         MinWidth="380"
         MinHeight="0"
         Width="380"
@@ -24,7 +24,7 @@
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
-        <ui:TitleBar Grid.Row="0" Grid.ColumnSpan="2" Padding="8" ShowMinimize="False" ShowMaximize="False" Title="EstraStrap" Icon="pack://application:,,,/Bloxstrap.ico" CanMaximize="False" KeyboardNavigation.TabNavigation="None" />
+        <ui:TitleBar Grid.Row="0" Grid.ColumnSpan="2" Padding="8" ShowMinimize="False" ShowMaximize="False" Title="LunarisStrap" Icon="pack://application:,,,/Bloxstrap.ico" CanMaximize="False" KeyboardNavigation.TabNavigation="None" />
 
         <Grid Grid.Row="1">
             <Grid.RowDefinitions>
@@ -36,7 +36,7 @@
             <TextBlock Grid.Row="0" Text="{x:Static resources:Strings.Dialog_Bloxshade_ThankYou}" FontSize="16" FontWeight="SemiBold" Margin="0,16,0,0" HorizontalAlignment="Center" />
             <TextBlock Grid.Row="1" Text="{x:Static resources:Strings.Dialog_Bloxshade_Setting}" FontSize="14" Margin="0,0,0,12" Padding="3" HorizontalAlignment="Center" Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
             
-            <Border Grid.Row="2" Margin="0,15,0,0" Padding="10" Background="{ui:ThemeResource SolidBackgroundFillColorSecondaryBrush}">
+            <Border Grid.Row="2" Margin="0,15,0,0" Padding="10" Background="{ui:ThemeResource ControlFillColorDefaultBrush}">
                 <StackPanel Orientation="Horizontal" FlowDirection="LeftToRight" HorizontalAlignment="Center">
                     <Button MinWidth="100" Content="{x:Static resources:Strings.Common_Close}" Click="Close_Click" />
                 </StackPanel>

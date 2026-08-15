@@ -1,4 +1,4 @@
-﻿using System.Windows;
+using System.Windows;
 using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Media;
@@ -35,12 +35,30 @@ namespace Bloxstrap.UI.Elements.Base
             const int customThemeIndex = 2; // index for CustomTheme merged dictionary
 
             _themeService.SetTheme(App.Settings.Prop.Theme.GetFinal() == Enums.Theme.Dark ? ThemeType.Dark : ThemeType.Light);
-            _themeService.SetSystemAccent();
+            // We use a custom accent color for this theme, so do not override with system accent
+            // _themeService.SetSystemAccent();
 
             // there doesn't seem to be a way to query the name for merged dictionaries
             var dict = new ResourceDictionary { Source = new Uri($"pack://application:,,,/UI/Style/{Enum.GetName(App.Settings.Prop.Theme.GetFinal())}.xaml") };
 
-            this.Resources["MainWindowBackgroundBrush"] = new SolidColorBrush(Color.FromArgb(1, 0, 0, 0));
+            var moonBrush = new RadialGradientBrush();
+            moonBrush.MappingMode = BrushMappingMode.RelativeToBoundingBox;
+            moonBrush.Center = new System.Windows.Point(0, 0);
+            moonBrush.GradientOrigin = new System.Windows.Point(0, 0);
+            moonBrush.RadiusX = 1.5;
+            moonBrush.RadiusY = 1.5;
+
+            var transformGroup = new TransformGroup();
+            transformGroup.Children.Add(new ScaleTransform(1.0, 0.15, 0, 0));
+            transformGroup.Children.Add(new RotateTransform(45, 0, 0));
+            moonBrush.RelativeTransform = transformGroup;
+
+            moonBrush.GradientStops.Add(new GradientStop(Color.FromRgb(138, 128, 90), 0.0)); // #8a805a (Moon Center)
+            moonBrush.GradientStops.Add(new GradientStop(Color.FromRgb(242, 230, 184), 0.1)); // #f2e6b8 (Moon Edge)
+            moonBrush.GradientStops.Add(new GradientStop(Color.FromRgb(100, 95, 80), 0.3));
+            moonBrush.GradientStops.Add(new GradientStop(Color.FromRgb(30, 30, 35), 0.6));
+            moonBrush.GradientStops.Add(new GradientStop(Color.FromRgb(10, 11, 20), 1.0)); // #0a0b14
+            this.Resources["MainWindowBackgroundBrush"] = moonBrush;
 
             //if (App.Settings.Prop.UseAcrylicBackground && useAcrylic)
             //{

@@ -1,4 +1,4 @@
-﻿using System.Windows;
+using System.Windows;
 using System.Windows.Input;
 using Bloxstrap.UI.Elements.About;
 using CommunityToolkit.Mvvm.Input;
@@ -74,9 +74,9 @@ namespace Bloxstrap.UI.ViewModels.Settings
             SaveSettings();
 
             if (!App.LaunchSettings.TestModeFlag.Active) // test mode already launches an instance
-                Process.Start(Paths.Application, "-player");
-            else
-                CloseWindow();
+                Process.Start(Paths.Process, "-player");
+            
+            CloseWindow();
         }
     }
 }

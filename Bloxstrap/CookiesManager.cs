@@ -1,4 +1,4 @@
-﻿using Bloxstrap.RobloxInterfaces;
+using Bloxstrap.RobloxInterfaces;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -46,7 +46,7 @@ namespace Bloxstrap
             if (!Enabled)
                 throw new NullReferenceException("Cookie access is not enabled");
 
-            request.Headers.Add("Cookie", $".ROBLOSECURITY={AuthCookie}");
+            request.Headers.TryAddWithoutValidation("Cookie", $".ROBLOSECURITY={AuthCookie}");
             var response = await App.HttpClient.SendAsync(request);
 
             return response;

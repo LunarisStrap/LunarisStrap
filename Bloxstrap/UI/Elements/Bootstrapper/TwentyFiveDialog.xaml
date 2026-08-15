@@ -1,4 +1,4 @@
-﻿<base:WpfUiWindow
+<base:WpfUiWindow
     xmlns:base="clr-namespace:Bloxstrap.UI.Elements.Base"
     x:Class="Bloxstrap.UI.Elements.Bootstrapper.TwentyFiveDialog"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
@@ -25,7 +25,7 @@
 
     <Grid Background="{DynamicResource MainWindowBackgroundBrush}">
         <ui:TitleBar Title="" Width="576" Height="32" ShowMaximize="False" CanMaximize="False" ShowMinimize="False" ShowClose="False"/>
-        <Image Height="254" Width="254" HorizontalAlignment="Center" VerticalAlignment="Top" Source="{Binding Icon}" Margin="0,60,0,0" />
+        <Image Height="254" Width="254" HorizontalAlignment="Center" VerticalAlignment="Top" Source="pack://application:,,,/Bloxstrap.ico" Margin="0,60,0,0" />
 
         <Grid VerticalAlignment="Bottom" Background="#191A1F" Height="91">
             <ProgressBar Height="6" Width="576" HorizontalAlignment="Center" VerticalAlignment="Top" BorderBrush="Transparent" BorderThickness="0" Foreground="White" Style="{StaticResource SquareProgressBarStyle}" Tag="39" IsIndeterminate="{Binding ProgressIndeterminate, Mode=OneWay}" Maximum="{Binding ProgressMaximum, Mode=OneWay}" Value="{Binding ProgressValue, Mode=OneWay}" />
