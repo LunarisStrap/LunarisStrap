@@ -1,10 +1,11 @@
-
-=======
 LunarisStrap
+
+[!CAUTION] The only official places to download LunarisStrap are this GitHub repository (Releases page) and our Site. Any other website or link claiming to offer LunarisStrap downloads is not affiliated with us — do not download from them, as they may contain malware.
 
 A free, open-source bootstrapper for Roblox — built as a fork of Bloxstrap.
 
 LunarisStrap replaces the default Roblox launcher with one that gives you actual control: custom themes, FastFlags, Discord Rich Presence, and support for client-side mods — all set up in a couple of minutes, no config files to hand-edit.
+
 
 Features
 Themes — reskin the Roblox bootstrapper UI to match your style
