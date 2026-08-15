@@ -1,81 +1,41 @@
-> [!CAUTION]
-> The only official places to download EstraStrap are this GitHub repository and
-> our website <https://www.fishstrap.app>. Any other websites offering downloads
-> or claiming to be us are not controlled by us, do not download from them.
 
-<div align="center">
+=======
+LunarisStrap
 
-![][banner-light]
-![][banner-dark]
+A free, open-source bootstrapper for Roblox — built as a fork of Bloxstrap.
 
-![][badge-license]
-![][badge-actions]
-![][badge-downloads]
-[![][badge-latest]][repo-latest]
-[![][badge-discord]][discord-invite]
-![][badge-stars]
+LunarisStrap replaces the default Roblox launcher with one that gives you actual control: custom themes, FastFlags, Discord Rich Presence, and support for client-side mods — all set up in a couple of minutes, no config files to hand-edit.
 
-</div>
+Features
+Themes — reskin the Roblox bootstrapper UI to match your style
+FastFlags — tweak client-side settings Roblox already exposes, without digging through folders
+Discord Rich Presence — show what you're playing right from Discord
+Custom mods — drop in client-side modifications easily
+Always up to date — tracks Roblox's own update channel automatically, so your client never falls behind
+Installation
+Grab the latest LunarisStrap.exe from the Releases page
+Run it — LunarisStrap detects your existing Roblox install, or sets one up automatically
+Open Flags, Themes, or Mods and pick what you want — everything's optional
+Launch Roblox through LunarisStrap from now on. Your settings persist between sessions
+C:\Users\you> LunarisStrap.exe --player
+FAQ
 
-EstraStrap is a custom bootstrapper for Roblox based on
-[Bloxstrap][bloxstrap] (pronounced blox-strap). It provides additional features
-to enhance your experience.
+Is LunarisStrap safe to use? Yes. It only launches the official Roblox client with local settings applied. It doesn't read your password or session cookie, and it doesn't touch anything on Roblox's servers.
 
-If you found any bugs, please [open an issue here][repo-new-issue] or make a new
-post in [our Discord server][discord-invite]'s `#support-and-bugs` channel.
+Does this replace Roblox itself? No. LunarisStrap sits in front of the real Roblox client and manages how it starts up. You're still playing on official Roblox servers, just with more control over the experience.
 
-> [!NOTE]
-> EstraStrap is an application for **Windows 10 and above.** For other operating
-> systems, such as Mac OS and various Linux distributions, you can try
-> [AppleBlox][appleblox] and [Sober][sober] respectively.
+Can I get banned for using it? LunarisStrap only changes client-side settings that Roblox itself exposes through FastFlags. It doesn't modify game logic or give any competitive advantage. As with any third-party tool, use it at your own discretion.
 
-## Features
+Will it work on Mac or Linux? Not yet. Windows 10/11 only for now. Mac and Linux support isn't ruled out, but there's no timeline for it.
 
-- Detailed server information using [RoValra][rovalra]'s API
-- Support for Roblox Studio
-- Unhidden FastFlags editor
-  - You cannot apply FastFlags not present in the allowlist. This does not
-    affect Roblox Studio. [Learn more][devforum-fflags]
-- Global Basic Settings editor
-  - Ability to increase frame rate cap, toggle quality levels and more
-- EstraStrap's own game invites
-  - Try it out now — this link will lead you to Crossroads (don't turn left!):
-    <https://www.fishstrap.app/v1/joingame?placeId=1818>
-- Cache cleaner, channel switcher and many more
+I found a bug — where do I report it? Open an issue with a short description of what happened and, if you can, steps to reproduce it.
 
-## Special thanks
+Can I contribute? Yes — LunarisStrap is open source under the MIT license. Pull requests, theme submissions, and translations are all welcome.
 
-- [Valra](https://github.com/NotValra) for providing their API
-- Other independent contributors
+Requirements
+Windows 10 or 11, x64
+License
 
-<div align="center">
+Released under the MIT License.
 
-![][repo-showcase-light]
-![][repo-showcase-dark]
-
-</div>
-
-[banner-light]: https://github.com/fishstrap/fishstrap/raw/main/Images/Fishstrap-Light.png#gh-light-mode-only
-[banner-dark]:  https://github.com/fishstrap/fishstrap/raw/main/Images/Fishstrap-Dark.png#gh-dark-mode-only
-
-[badge-license]:   https://img.shields.io/github/license/fishstrap/fishstrap?style=flat-square
-[badge-actions]:   https://img.shields.io/github/actions/workflow/status/fishstrap/fishstrap/ci-release.yml?branch=main&style=flat-square&label=builds
-[badge-downloads]: https://img.shields.io/github/downloads/fishstrap/fishstrap/latest/total?style=flat-square&color=981bfe
-[badge-latest]:    https://img.shields.io/github/v/release/fishstrap/fishstrap?style=flat-square&color=7a39fb
-[badge-discord]:   https://img.shields.io/discord/1299397064165429360?style=flat-square&logo=discord&logoColor=white&logoSize=auto&label=discord&color=4d3dff
-[badge-stars]:     https://img.shields.io/github/stars/fishstrap/fishstrap?style=flat-square&color=dd9900
-
-[repo-latest]:    https://github.com/fishstrap/fishstrap/releases/latest
-[repo-new-issue]: https://github.com/fishstrap/fishstrap/issues/new/choose
-
-[repo-showcase-dark]:  https://github.com/fishstrap/fishstrap/raw/main/Images/Showcase-Dark.png#gh-dark-mode-only
-[repo-showcase-light]:  https://github.com/fishstrap/fishstrap/raw/main/Images/Showcase-Light.png#gh-light-mode-only
-
-[discord-invite]: https://discord.gg/SRs5zb9BJd
-
-[bloxstrap]: https://bloxstraplabs.com
-[appleblox]: https://github.com/AppleBlox/appleblox
-[sober]:     https://sober.vinegarhq.org
-[rovalra]:   https://www.rovalra.com
-
-[devforum-fflags]: https://devforum.roblox.com/t/allowlist-for-local-client-configuration-via-fast-flags/3966569
+LunarisStrap is an independent, open-source project and is not affiliated with or endorsed by Roblox Corporation.
